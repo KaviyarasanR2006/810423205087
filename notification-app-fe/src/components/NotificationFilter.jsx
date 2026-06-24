@@ -1,20 +1,12 @@
-import { ToggleButton, ToggleButtonGroup } from "@mui/material";
-
-const filters = ["All", "Placement", "Result", "Event"];
-
-export function NotificationFilter({ value, onChange }) {
+function NotificationCard({ item }) {
   return (
-    <ToggleButtonGroup
-      value={value}
-      exclusive
-      size="small"
-      sx={{ flexWrap: "wrap", gap: 0.5 }}
-    >
-      {filters.map((type) => (
-        <ToggleButton value={type} sx={{ textTransform: "none", px: 2 }}>
-          {type}
-        </ToggleButton>
-      ))}
-    </ToggleButtonGroup>
+    <div>
+      <h3>{item.type}</h3>
+      <p>{item.message}</p>
+      <small>{item.timestamp}</small>
+      <hr />
+    </div>
   );
 }
+
+export default NotificationCard;
